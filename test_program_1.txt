@@ -1,0 +1,12 @@
+2001000A  // ADDI $1, $0, 10   -> Write 10 in Reg[1]
+20020005  // ADDI $2, $0, 5    -> Write 5 in Reg[2]
+00221820  // ADD  $3, $1, $2   -> Reg[3] = 10 + 5 = 15
+00222022  // SUB  $4, $1, $2   -> Reg[4] = 10 - 5 = 5
+00222824  // AND  $5, $1, $2   -> Reg[5] = 10 & 5
+00223025  // OR   $6, $1, $2   -> Reg[6] = 10 | 5
+0041382A  // SLT  $7, $2, $1   -> Reg[7] = 1 (because 5 < 10)
+AC030050  // SW   $3, 80($0)   -> Save 15 in Memory $20
+8C080050  // LW   $8, 80($0)   -> Load 15 into Reg[8]
+11030001  // BEQ  $8, $3, 1    -> If Reg[8] == Reg[3], skip next
+20090063  // ADDI $9, $0, 99   -> (Skipped)
+08000000  // J    0            -> Jump to start     ; Start Timer

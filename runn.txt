@@ -1,0 +1,16 @@
+vlib work 
+vlog -f sourcefile.txt
+vsim -voptargs=+asss work.SoC_tb
+add wave *
+add wave -position insertpoint sim:/SoC_tb/DUT/*
+add wave -position insertpoint sim:/SoC_tb/DUT/MIPS/*
+add wave -position insertpoint sim:/SoC_tb/DUT/UART/*
+add wave -position insertpoint  \
+sim:/SoC_tb/DUT/MIPS/reg_file_unit/reg_file_MEM
+add wave -position insertpoint  \
+sim:/SoC_tb/DUT/MIPS/data_memory/data_memory
+add wave -position insertpoint  \
+sim:/SoC_tb/DUT/MIPS/inst_MEM/inst_memory
+add wave -position insertpoint sim:/SoC_tb/DUT/APB_TIMER/*
+
+run -all
